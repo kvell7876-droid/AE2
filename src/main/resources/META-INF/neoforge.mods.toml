@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+    modId="${mod_id}"
+    version="${version}"
+    displayName="AssetsExtractor"
+    authors="saiYa"
+    description='''
+A tool for resource pack authors: exports the models and textures that other mods keep inside their code (mobs, armor, items) as files you can edit.
+'''
+
+[[dependencies.assets_extractor]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.150,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.assets_extractor]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="CLIENT"

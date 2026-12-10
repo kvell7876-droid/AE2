@@ -1,0 +1,23 @@
+{
+  "assets_extractor.cmd.help.title": "AssetsExtractor: export models and textures that mods keep in their code",
+  "assets_extractor.cmd.help.entity": "/assetsextractor export entity: look at a mob (within reach) and export its model and texture into a zip",
+  "assets_extractor.cmd.help.armor": "/assetsextractor export armor: planned, not in this version",
+  "assets_extractor.cmd.help.item": "/assetsextractor export item: planned, not in this version",
+  "assets_extractor.cmd.notyet": "Export of %s is not in this version yet (this version exports mobs).",
+  "assets_extractor.cmd.export.noentity": "No mob in front of you. Look at the mob (within reach) and run the command again.",
+  "assets_extractor.cmd.export.nomodel": "Could not find the model of %s (renderer %s). Its renderer does not hold a model that this version can find.",
+  "assets_extractor.cmd.export.unsupported": "The model of %s (%s) is not in a supported format. This version reads models built in code with LLibrary (like Mowzie's Mobs); models made with LayerDefinition are planned.",
+  "assets_extractor.cmd.export.empty": "The model of %s (%s) has no parts to export.",
+  "assets_extractor.cmd.export.failed": "Export failed: %s (details in latest.log)",
+  "assets_extractor.cmd.export.done": "Exported %s: %s parts, %s cubes.",
+  "assets_extractor.cmd.export.format": "Model format: written as Bedrock geometry (.geo.json). The model of this mob is built in code (%s, class %s).",
+  "assets_extractor.cmd.export.texture": "Texture copied: %s",
+  "assets_extractor.cmd.export.notexture": "Texture not found in the loaded resources: %s (the model was still exported)",
+  "assets_extractor.cmd.export.warnings": "%s warning(s), see REPORT.txt inside the zip.",
+  "assets_extractor.cmd.export.open": "Saved: %s (click to open the folder)",
+  "assets_extractor.cmd.help.check": "/assetsextractor check: look at a mob to see whether a resource pack replaces its model, and what happened",
+  "assets_extractor.cmd.check.nofile": "No model file for %s in the loaded resource packs. Put the file exported from Blockbench at: %s",
+  "assets_extractor.cmd.check.notapplied": "A model file for %s was found, but it was not applied yet (it is applied when the mob is drawn after a resource reload; press F3+T and look at the mob again).",
+  "assets_extractor.cmd.check.found": "Model file for %s:",
+  "assets_extractor.cmd.export.file": "Model file in the zip: %s (open it in Blockbench with File > Open Model)"
+}

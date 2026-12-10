@@ -1,0 +1,23 @@
+{
+  "assets_extractor.cmd.help.title": "AssetsExtractor: экспорт моделей и текстур, которые моды хранят в коде",
+  "assets_extractor.cmd.help.entity": "/assetsextractor export entity: посмотрите на моба (в пределах досягаемости) и экспортируйте его модель и текстуру в zip",
+  "assets_extractor.cmd.help.armor": "/assetsextractor export armor: в планах, в этой версии нет",
+  "assets_extractor.cmd.help.item": "/assetsextractor export item: в планах, в этой версии нет",
+  "assets_extractor.cmd.notyet": "Экспорт «%s» в этой версии пока нет (эта версия экспортирует мобов).",
+  "assets_extractor.cmd.export.noentity": "Перед вами нет моба. Посмотрите на моба (в пределах досягаемости) и выполните команду ещё раз.",
+  "assets_extractor.cmd.export.nomodel": "Не удалось найти модель %s (рендерер %s). Рендерер не хранит модель, которую эта версия умеет находить.",
+  "assets_extractor.cmd.export.unsupported": "Модель %s (%s) в неподдерживаемом формате. Эта версия читает модели, собранные в коде через LLibrary (как у Mowzie's Mobs); модели на LayerDefinition в планах.",
+  "assets_extractor.cmd.export.empty": "В модели %s (%s) нет частей для экспорта.",
+  "assets_extractor.cmd.export.failed": "Экспорт не удался: %s (подробности в latest.log)",
+  "assets_extractor.cmd.export.done": "Экспортировано %s: частей %s, кубов %s.",
+  "assets_extractor.cmd.export.format": "Формат модели: записана как Bedrock-геометрия (.geo.json). Модель этого моба собрана в коде (%s, класс %s).",
+  "assets_extractor.cmd.export.texture": "Текстура скопирована: %s",
+  "assets_extractor.cmd.export.notexture": "Текстура не найдена в загруженных ресурсах: %s (модель всё равно экспортирована)",
+  "assets_extractor.cmd.export.warnings": "Предупреждений: %s, подробности в REPORT.txt внутри zip.",
+  "assets_extractor.cmd.export.open": "Сохранено: %s (клик откроет папку)",
+  "assets_extractor.cmd.help.check": "/assetsextractor check: посмотрите на моба, чтобы узнать, заменяет ли ресурспак его модель и что получилось",
+  "assets_extractor.cmd.check.nofile": "Для %s нет файла модели в загруженных ресурспаках. Положите файл, экспортированный из Blockbench, сюда: %s",
+  "assets_extractor.cmd.check.notapplied": "Файл модели для %s найден, но ещё не применён (он применяется, когда моб отрисован после перезагрузки ресурсов; нажмите F3+T и посмотрите на моба снова).",
+  "assets_extractor.cmd.check.found": "Файл модели для %s:",
+  "assets_extractor.cmd.export.file": "Файл модели в zip: %s (открывается в Blockbench через File > Open Model)"
+}
