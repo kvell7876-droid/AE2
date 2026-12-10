@@ -9,15 +9,16 @@ import java.util.Map;
  * Writes the model document ({@link ModelDocument}) as a Bedrock geometry file ({@code .geo.json}): a normal model file that Blockbench opens
  * (File > Open Model) and writes back (File > Export > Export Bedrock Geometry), and that {@link GeoImport} reads back.
  * <p>
- * Coordinates: the model code has y pointing down and the feet at y = 24, the file has y pointing up. As in the vanilla Bedrock player
- * (right arm: Java pivot (-5, 2, 0) and box x -3..1, file pivot (-5, 22, 0) and origin x -8), {@code (x, y, z) -> (x, 24 - y, z)}. Part pivots in the
- * game are relative to the parent, in the file they are absolute, so they are added up along the hierarchy. A cube's {@code origin} is its smallest
- * corner. Rest rotations (radians) are written in degrees.
+ * Coordinates: the model code has y pointing down and the feet at y = 24, the file has y pointing up, {@code (x, y, z) -> (x, 24 - y, z)}.
+ * Part pivots in the game are relative to the parent, in the file they are absolute (added up along the hierarchy, unrotated bind pose).
+ * The bone {@code rotation} written for display is the CURRENT pose (the pose at the moment of the export), so Blockbench shows the model the
+ * way it stands in game, not the crumpled rest pose. Cubes and pivots stay in the bind pose, so {@link LLibraryPatcher} (which reads only cubes)
+ * is unaffected by this display choice.
  */
 public final class GeoModel {
 	/**
-	 * Signs for the rest rotation (x, y, z) in the file. Flipping y is a reflection, which reverses the sense of rotations about x and z.
-	 * Only the pose Blockbench shows depends on this; the cubes do not. If poses look mirrored in Blockbench, change the signs here.
+	 * Signs for the rotation (x, y, z) in the file. Flipping y is a reflection, which reverses the sense of rotations about x and z.
+	 * Only the pose Blockbench shows depends on this; the cubes do not.
 	 */
 	private static final float[] ROTATION_SIGN = {-1, 1, -1};
 
@@ -56,8 +57,9 @@ public final class GeoModel {
 	private static void bone(Map<String, Object> part, String parent, float[] parentAbs, List<Object> out) {
 		final String name = String.valueOf(part.get("name"));
 		final float[] pivot = floats(part.get("pivot"));
-		final float[] rotation = floats(part.get("rotation"));
-		// the absolute pivot in the model code's space
+		// display the CURRENT pose (how the model stands in game); fall back to the rest pose when there is no current one
+		final float[] rotation = part.get("current_rotation") != null ? floats(part.get("current_rotation")) : floats(part.get("rotation"));
+		// the absolute pivot in the model code's space (bind pose, unrotated)
 		final float[] abs = {parentAbs[0] + at(pivot, 0), parentAbs[1] + at(pivot, 1), parentAbs[2] + at(pivot, 2)};
 
 		final Map<String, Object> bone = new LinkedHashMap<>();
