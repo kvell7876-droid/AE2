@@ -7,12 +7,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Replaces the boxes of the parts of a LLibrary model with the cubes of an edited edited model file. The parts, their pivots, their
- * rotations and the code that animates them stay as they are, so the animations of the mod keep working on the new shapes.
- * <p>
- * Parts are matched by name (the group name in the project is the name of the field of the model class). Boxes are created with the constructor
- * of LLibrary's {@code ModelBox}, {@code (texU, texV, x, y, z, dx, dy, dz, deltaX, deltaY, deltaZ, mirror, texW, texH)}, and put into the public
- * {@code cubeList} of the part.
+ * Replaces the boxes of the parts of a LLibrary model with the cubes of an edited model file. Parts, pivots, rotations and the
+ * animation code stay; only shapes change. The absolute->relative offset uses the CURRENT pivots, the same pose GeoModel exports.
  */
 public final class LLibraryPatcher {
 	private LLibraryPatcher() {}
@@ -20,9 +16,7 @@ public final class LLibraryPatcher {
 	public static final class Report {
 		public int partsPatched;
 		public int cubesWritten;
-		/** Parts of the model that have no group in the project: their boxes were removed */
 		public final List<String> cleared = new ArrayList<>();
-		/** Groups that are not parts of the model: their cubes went to the nearest part above them */
 		public final List<String> merged = new ArrayList<>();
 		public final List<String> warnings = new ArrayList<>();
 		public boolean applied;
@@ -34,7 +28,6 @@ public final class LLibraryPatcher {
 		final List<EditedModel.AbsCube> cubes = new ArrayList<>();
 	}
 
-	/** @param read the model as the exporter read it (the same hierarchy as in the exported project) */
 	public static Report apply(Object model, LLibraryReader.Result read, EditedModel.Result project) {
 		final Report report = new Report();
 		final Map<String, Slot> slots = new LinkedHashMap<>();
@@ -82,7 +75,6 @@ public final class LLibraryPatcher {
 			return report;
 		}
 
-		// build everything first, change the model only when all boxes exist
 		final Map<Slot, List<Object>> built = new LinkedHashMap<>();
 
 		try {
@@ -134,7 +126,9 @@ public final class LLibraryPatcher {
 
 	private static void collect(PartNode node, float[] parentAbs, LLibraryReader.Result read, Map<String, Slot> slots) {
 		final Slot slot = new Slot();
-		final float[] abs = {parentAbs[0] + node.pivot[0], parentAbs[1] + node.pivot[1], parentAbs[2] + node.pivot[2]};
+		// SAME pose as the export: current pivots
+		final float[] pivot = node.currentPivot;
+		final float[] abs = {parentAbs[0] + pivot[0], parentAbs[1] + pivot[1], parentAbs[2] + pivot[2]};
 
 		slot.part = read.objects.get(node.name);
 		slot.abs = abs;
@@ -146,10 +140,6 @@ public final class LLibraryPatcher {
 			collect(child, abs, read, slots);
 	}
 
-	/**
-	 * The constructor of LLibrary's {@code ModelBox}: taken from a box the model already has (works wherever the library is bundled), else looked up
-	 * as {@code AdvancedModelRenderer$ModelBox} through the class of a part
-	 */
 	private static Constructor<?> boxConstructor(Map<String, Slot> slots) {
 		for (Slot slot : slots.values()) {
 			if (Reflect.get(slot.part, "cubeList") instanceof List<?> list) {
